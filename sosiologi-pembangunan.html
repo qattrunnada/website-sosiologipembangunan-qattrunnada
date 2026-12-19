@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sosiologi Pembangunan — Media Pembelajaran Digital Interaktif</title>
+  <style>
+    :root {
+      --navy: #0f2a47;
+      --navy-2: #173a61;
+      --green: #0f766e;
+      --green-light: #10b981;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #526071;
+      --border: #dce4ee;
+      --accent-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 42, 71, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--green-light);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-btn, .search-input {
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--green-light);
+      color: #06281e;
+      border-color: var(--green-light);
+      font-weight: 600;
+    }
+    .search-input {
+      background: #fff;
+      color: var(--text);
+      min-width: 210px;
+    }
+    .progress-strip {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .bar-bg {
+      flex: 1;
+      height: 7px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-light), #34d399);
+      transition: width 0.35s ease;
+    }
+    main {
+      max-width: 1200px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #115e59 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 16px 36px rgba(15, 42, 71, 0.16);
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin-bottom: 12px; }
+    .hero p.sub { font-size: 17px; color: #d1fae5; margin-bottom: 14px; font-weight: 500; }
+    .hero p.desc { color: #e2e8f0; margin-bottom: 22px; font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--green-light);
+      color: #052e23;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-8 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 42, 71, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15, 42, 71, 0.1); }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .open-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 9px;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .open-btn:hover { background: var(--green); }
+    .module-view { display: none; }
+    .module-view.active { display: block; }
+    .module-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--green-light);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .sub-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .sub-block h3 { color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+    .sub-block p { margin-bottom: 10px; color: var(--text); }
+    .box-example {
+      background: #f0fdf4;
+      border-left: 4px solid var(--green-light);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .box-summary {
+      background: #eff6ff;
+      border-left: 4px solid var(--navy);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin: 18px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 14px;
+      background: #fff;
+    }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    .quiz-box {
+      background: var(--card);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .q-item { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .q-item label { display: block; margin: 6px 0; cursor: pointer; font-size: 14px; }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .closing-box {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 24px;
+    }
+    footer {
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    .author-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-anim { animation: floatSlow 4s ease-in-out infinite; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/>
+          <circle cx="18" cy="18" r="8" stroke="#fff" stroke-width="2"/>
+          <path d="M2 18h32M18 2v32" stroke="#93c5fd" stroke-width="1.4"/>
+        </svg>
+        <span>SOSIOLOGI PEMBANGUNAN</span>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn active" id="btn-home" onclick="showHome()">Beranda</button>
+        <button class="nav-btn" id="btn-closing" onclick="showClosing()">Penutup</button>
+        <input class="search-input" id="searchInput" type="text" placeholder="Cari materi atau tokoh..." oninput="renderCards()" />
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>Progres Belajar: <strong id="progressText">0 / 8 Materi</strong></span>
+      <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div class="hero">
+        <div>
+          <span class="badge">PLATFORM PEMBELAJARAN DIGITAL UNIVERSITAS</span>
+          <h1>SOSIOLOGI PEMBANGUNAN</h1>
+          <p class="sub">Media Pembelajaran Digital untuk Memahami Proses dan Dinamika Pembangunan dalam Masyarakat</p>
+          <p class="desc">
+            Mata kuliah ini mengkaji bagaimana perubahan sosial, kebijakan ekonomi, struktur kelas, globalisasi,
+            serta ketimpangan memengaruhi kualitas hidup manusia. Dirancang lengkap sesuai RPS dan kebutuhan belajar mandiri mahasiswa.
+          </p>
+          <div class="cta-row">
+            <button class="btn-primary" onclick="scrollToMaterials()">Mulai Belajar</button>
+            <button class="btn-secondary" onclick="showClosing()">Halaman Penutup</button>
+          </div>
+        </div>
+        <div class="float-anim" style="text-align:center;">
+          <svg viewBox="0 0 420 250" width="100%" style="max-width:420px;">
+            <rect x="10" y="10" width="400" height="230" rx="18" fill="#0b1f35" stroke="#34d399" stroke-opacity="0.4"/>
+            <rect x="45" y="95" width="58" height="115" rx="6" fill="#1e3a8a"/>
+            <rect x="118" y="60" width="68" height="150" rx="6" fill="#2563eb"/>
+            <rect x="200" y="115" width="52" height="95" rx="6" fill="#0f766e"/>
+            <rect x="266" y="78" width="60" height="132" rx="6" fill="#10b981"/>
+            <circle cx="355" cy="68" r="24" fill="#fbbf24" fill-opacity="0.9"/>
+            <path d="M25 212 H395" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M55 170 Q165 110 345 125" stroke="#34d399" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="daftarMateri">Daftar Materi Pembelajaran (8 Modul Lengkap)</h2>
+      <div class="grid-8" id="cardsGrid"></div>
+    </section>
+
+    <section id="moduleView" class="module-view"></section>
+
+    <section id="closingView" class="module-view">
+      <div class="closing-box">
+        <span class="badge">REFLEKSI AKHIR PERKULIAHAN</span>
+        <h2 style="font-size:30px; color:var(--navy); margin-bottom:14px;">Mari Memahami Pembangunan Secara Kritis</h2>
+        <p style="margin-bottom:14px;">
+          Pembangunan bukan sekadar angka pertumbuhan Produk Domestik Bruto (PDB), pencakar langit, jalan tol, atau
+          percepatan adopsi teknologi. Dalam perspektif Sosiologi Pembangunan, ukuran paling hakiki dari pembangunan
+          adalah <strong>kesejahteraan manusia, pemerataan akses, keadilan sosial, kelestarian ekologi, dan martabat warga negara</strong>.
+        </p>
+        <p style="margin-bottom:14px;">
+          Mahasiswa pendidikan sosiologi diharapkan mampu membaca siapa yang diuntungkan dan siapa yang terpinggirkan
+          dalam setiap proyek modernisasi maupun integrasi ekonomi global, sehingga kebijakan pembangunan tidak tercerabut
+          dari realitas sosial masyarakat Indonesia.
+        </p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="showHome()">Kembali ke Daftar Materi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Sosiologi Pembangunan</strong> — Media Pembelajaran Digital Interaktif
+        <div style="font-size:13px; color:#cbd5e1; margin-top:4px;">
+          Progres tersimpan otomatis di browser (localStorage) &bull; 8 Materi &bull; 40+ Soal Kuis
+        </div>
+      </div>
+      <div class="author-card">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+          <circle cx="24" cy="18" r="7" fill="#fde68a"/>
+          <path d="M12 40c2-7 7-10 12-10s10 3 12 10" fill="#e2e8f0"/>
+          <polygon points="24,7 11,13 24,18 37,13" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+        </svg>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:#6ee7b7; font-weight:700;">Penyusun</div>
+          <div style="font-size:16px; font-weight:700; color:#fff;">Qattrun Nada</div>
+          <div style="font-size:13px; color:#e2e8f0;">Program Studi Pendidikan Sosiologi &bull; Universitas PGRI Sumatera Barat</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const MODULES = [
+      {
+        id: 1,
+        title: "Ruang Lingkup Sosiologi Pembangunan",
+        summary: "Konsep dasar, latar belakang, objek studi, tujuan, karakteristik, hubungan sosiologi dengan pembangunan, dan dinamika di Indonesia.",
+        sections: [
+          ["1. Konsep dan Makna Sosiologi dan Pembangunan", "Sosiologi mempelajari interaksi, struktur sosial, dan perubahan masyarakat, sedangkan pembangunan merupakan proses terencana maupun evolusioner untuk meningkatkan kapasitas sosial, ekonomi, dan kelembagaan masyarakat."],
+          ["2. Latar Belakang Kemunculan Sosiologi Pembangunan", "Muncul pasca-Perang Dunia II dan dekolonisasi ketika negara-negara baru merdeka menghadapi tantangan mengejar ketertinggalan ekonomi tanpa memicu disorganisasi sosial."],
+          ["3. Objek Studi dan Ruang Lingkup Kajian", "Mencakup relasi kekuasaan, perubahan nilai budaya, stratifikasi sosial, urbanisasi, ketimpangan wilayah, serta dampak kebijakan publik terhadap kelompok rentan."],
+          ["4. Tujuan dan Karakteristik Kajian", "Bersifat multidisipliner, kritis-reflektif, kontekstual secara historis, dan berorientasi pada keadilan sosial serta keberlanjutan."],
+          ["5. Hubungan Sosiologi dengan Pembangunan", "Sosiologi mengkritisi asumsi teknokratis bahwa pembangunan cukup diukur dari infrastruktur fisik, dengan menekankan modal sosial, partisipasi warga, dan legitimasi budaya."]
+        ],
+        example: "Pembangunan kawasan wisata dan infrastruktur di Sumatera Barat atau daerah pesisir menuntut pelibatan masyarakat adat dan UMKM lokal agar tidak menimbulkan alih fungsi lahan sepihak.",
+        summaryBox: "Sosiologi Pembangunan menempatkan manusia dan relasi sosial sebagai pusat analisis, bukan sekadar variabel pelengkap pertumbuhan ekonomi.",
+        refs: [
+          "Budiman, A. (2000). Teori Pembangunan Dunia Ketiga. Gramedia.",
+          "Soekanto, S. (2012). Sosiologi Suatu Pengantar. Rajawali Pers.",
+          "UNDP. Human Development Reports (Publikasi Resmi)."
+        ],
+        quiz: [
+          ["Fokus utama Sosiologi Pembangunan adalah...", ["Pertumbuhan PDB semata", "Relasi sosial, struktur, dan perubahan akibat pembangunan", "Teknik sipil dan tata ruang", "Kebijakan moneter bank sentral"], 1],
+          ["Latar belakang historis munculnya kajian ini erat kaitannya dengan...", ["Revolusi Industri abad ke-16", "Pasca-Perang Dunia II dan dekolonisasi", "Krisis dot-com 2000", "Perjanjian Bretton Woods 1920"], 1],
+          ["Mengapa pendekatan teknokratis perlu dikritisi sosiolog?", ["Karena mengabaikan dampak sosial & ketimpangan", "Karena selalu menurunkan pajak", "Karena menolak investasi", "Karena memakai data sensus"], 0],
+          ["Objek studi berikut yang relevan dalam Sosiologi Pembangunan adalah...", ["Struktur agraria dan mobilitas sosial", "Reaksi kimia tanah", "Algoritma kompresi video", "Hukum termodinamika"], 0],
+          ["Karakteristik utama kajian ini adalah...", ["Dogmatis dan ahistoris", "Kritis, kontekstual, dan berorientasi keadilan", "Eksklusif untuk ekonom", "Mengabaikan budaya lokal"], 1]
+        ]
+      },
+      {
+        id: 2,
+        title: "Ukuran Pembangunan dan Kemiskinan",
+        summary: "Indikator pembangunan, IPM, pemikiran Budiman, Foster-Carter, Seers, dan Goulet, serta jenis, penyebab, dan ketimpangan kemiskinan.",
+        sections: [
+          ["1. Pengertian Pembangunan dan Indikator Keberhasilan", "Diukur melalui pertumbuhan ekonomi (PDB/PNB), Indeks Pembangunan Manusia (IPM: umur harapan hidup, lama sekolah, pengeluaran per kapita), serta akses layanan dasar."],
+          ["2. Ukuran Pembangunan Menurut Para Ahli", "Arief Budiman menekankan keadilan distributif; Aidan Foster-Carter menyoroti transformasi struktural; Dudley Seers menekankan penurunan kemiskinan, pengangguran, dan ketimpangan; Dennis Goulet menyoroti kecukupan hidup, harga diri, dan kebebasan."],
+          ["3. Pengertian, Jenis, dan Penyebab Kemiskinan", "Meliputi kemiskinan absolut, relatif, struktural, dan kultural yang dipicu keterbatasan aset, kualitas pendidikan, akses pasar, serta kebijakan yang kurang inklusif."],
+          ["4. Hubungan Kemiskinan dan Ketimpangan Sosial", "Ketimpangan pendapatan (rasio Gini) memperlebar jurang peluang antarkelas sehingga pertumbuhan rata-rata belum tentu mengangkat kelompok terbawah."]
+        ],
+        example: "Data BPS menunjukkan penurunan angka kemiskinan nasional perlu dibarengi perbaikan kualitas pekerjaan informal dan ketimpangan spasial antarprovinsi.",
+        summaryBox: "Keberhasilan pembangunan harus dinilai dari pemerataan kesejahteraan dan perluasan kapabilitas manusia, bukan sekadar rata-rata makroekonomi.",
+        refs: [
+          "Seers, D. (1969). The Meaning of Development. IDS.",
+          "Goulet, D. (1971). The Cruel Choice. Atheneum.",
+          "Badan Pusat Statistik (BPS). Profil Kemiskinan di Indonesia."
+        ],
+        quiz: [
+          ["Dudley Seers menilai pembangunan berhasil jika mengurangi...", ["Devisa ekspor", "Kemiskinan, pengangguran, dan ketimpangan", "Jumlah penduduk kota", "Subsidi pupuk"], 1],
+          ["Tiga dimensi utama IPM adalah...", ["Ekspor, impor, utang", "Kesehatan, pendidikan, standar hidup layak", "Industri, tambang, jasa", "Inflasi, suku bunga, kurs"], 1],
+          ["Kemiskinan yang bersumber dari ketimpangan akses kebijakan dan struktur ekonomi disebut...", ["Kemiskinan kultural", "Kemiskinan struktural", "Kemiskinan musiman", "Kemiskinan siklikal"], 1],
+          ["Dennis Goulet mengaitkan pembangunan dengan...", ["Kebebasan dan harga diri manusia", "Cadangan emas sentral", "Kepadatan tol", "Volume peti kemas"], 0],
+          ["Rasio Gini digunakan untuk membaca...", ["Ketimpangan distribusi pendapatan", "Curah hujan tahunan", "Kapasitas listrik", "Angka melek huruf"], 0]
+        ]
+      },
+      {
+        id: 3,
+        title: "Negara Maju dan Negara Berkembang",
+        summary: "Karakteristik, indikator, perbandingan ekonomi-pendidikan-kesehatan-teknologi, tabel pembanding, dan posisi Indonesia.",
+        sections: [
+          ["1. Pengertian dan Karakteristik Umum", "Negara maju umumnya memiliki pendapatan per kapita tinggi, dominasi sektor jasa/teknologi tinggi, dan jaminan sosial kuat; negara berkembang masih bertransisi struktural."],
+          ["2. Ukuran dan Perbandingan Lintas Aspek", "Meliputi inovasi R&D, kualitas sekolah, angka harapan hidup, sistem kesehatan universal, serta ketahanan pangan dan energi."],
+          ["3. Posisi Indonesia dalam Pembangunan Global", "Sebagai ekonomi terbesar di Asia Tenggara dan anggota G20, Indonesia berada pada fase transisi menuju negara berpendapatan tinggi dengan tantangan produktivitas dan SDM."]
+        ],
+        table: [
+          ["Aspek", "Negara Maju", "Negara Berkembang"],
+          ["Struktur Ekonomi", "Dominasi jasa, R&D, manufaktur presisi", "Campuran agraris, ekstraktif, manufaktur menengah"],
+          ["Pendidikan & Teknologi", "Akses merata, paten & inovasi tinggi", "Transisi digital, kesenjangan kualitas antarwilayah"],
+          ["Kesehatan & Kualitas Hidup", "Harapan hidup tinggi, jaminan sosial matang", "Beban ganda penyakit, penguatan layanan primer"]
+        ],
+        example: "Indonesia memiliki bonus demografi dan pasar domestik besar, namun membutuhkan hilirisasi bernilai tambah serta peningkatan literasi sains dan digital.",
+        summaryBox: "Klasifikasi maju–berkembang bersifat dinamis dan menuntut strategi transformasi struktural yang berkelanjutan.",
+        refs: [
+          "World Bank. World Development Indicators.",
+          "Todaro, M. P., & Smith, S. C. Economic Development. Pearson."
+        ],
+        quiz: [
+          ["Ciri umum struktur ekonomi negara maju adalah...", ["Dominasi sektor jasa dan teknologi tinggi", "Ketergantungan penuh pada ekspor mentah", "Tidak memiliki pasar modal", "Sektor informal mayoritas"], 0],
+          ["Tantangan utama negara berkembang dalam transisi struktural adalah...", ["Kelebihan dana pensiun", "Kesenjangan kualitas SDM dan produktivitas", "Penurunan harga gawai", "Surplus tenaga dokter"], 1],
+          ["Posisi Indonesia di forum global antara lain sebagai...", ["Anggota G20 dan ekonomi terbesar di ASEAN", "Negara kepulauan tanpa pajak", "Anggota zona Euro", "Negara berpendapatan rendah"], 0],
+          ["Indikator kualitas hidup yang lazim dibandingkan meliputi...", ["Harapan hidup dan akses kesehatan", "Jumlah stadion", "Warna paspor", "Luas zona waktu"], 0],
+          ["Hilirisasi sumber daya bertujuan untuk...", ["Menambah nilai tambah di dalam negeri", "Menghapus perdagangan", "Menurunkan upah minimum", "Menghentikan riset"], 0]
+        ]
+      },
+      {
+        id: 4,
+        title: "Teori Modernisasi Klasik",
+        summary: "Latar belakang, asumsi dasar, Rostow, Talcott Parsons, Alex Inkeles, tahapan pertumbuhan, ciri masyarakat, dan kritik.",
+        sections: [
+          ["1. Latar Belakang dan Asumsi Dasar", "Lahir pada 1950–1960-an dengan asumsi bahwa pembangunan mengikuti jalur linear universal dari masyarakat tradisional menuju masyarakat modern."],
+          ["2. Tokoh dan Pemikiran Utama", "W.W. Rostow merumuskan 5 tahap pertumbuhan; Talcott Parsons menekankan diferensiasi peran dan nilai; Alex Inkeles menyoroti kepribadian modern (terbuka pada inovasi, rasional, berorientasi masa depan)."],
+          ["3. Tahapan Pertumbuhan Rostow & Ciri Masyarakat", "Masyarakat tradisional, prasyarat lepas landas, lepas landas (take-off), dorongan ke arah kedewasaan, dan konsumsi massa tinggi."],
+          ["4. Kritik terhadap Teori Modernisasi Klasik", "Dinilai etnosentris (menjadikan Barat sebagai tolok ukur), mengabaikan faktor kolonialisme, serta menyederhanakan nilai tradisional sebagai penghambat."]
+        ],
+        example: "Program penyuluhan pertanian modern dan digitalisasi administrasi desa mencerminkan upaya transformasi nilai, namun tetap perlu menghormati kearifan lokal.",
+        summaryBox: "Modernisasi klasik memberi kerangka awal tentang perubahan institusional, tetapi tidak cukup menjelaskan ketimpangan historis antarnegara.",
+        refs: [
+          "Rostow, W. W. (1960). The Stages of Economic Growth.",
+          "Inkeles, A., & Smith, D. H. (1974). Becoming Modern."
+        ],
+        quiz: [
+          ["Asumsi utama modernisasi klasik adalah...", ["Pembangunan bersifat linear dan universal", "Semua negara harus menutup perbatasan", "Budaya tidak memengaruhi ekonomi", "Pertumbuhan selalu negatif"], 0],
+          ["Tokoh yang mengkaji kepribadian modern individu adalah...", ["Alex Inkeles", "Karl Polanyi", "Fernand Braudel", "Antonio Gramsci"], 0],
+          ["Tahap krusial dalam model Rostow untuk transisi pertumbuhan adalah...", ["Take-off (lepas landas)", "Feodalisme awal", "Autarki penuh", "Dekonsolidasi"], 0],
+          ["Kritik paling mendasar terhadap modernisasi klasik adalah...", ["Bersifat etnosentris dan mengabaikan sejarah kolonial", "Terlalu fokus pada ekologi", "Menolak pendidikan formal", "Menghindari investasi"], 0],
+          ["Talcott Parsons menekankan...", ["Diferensiasi struktural dan pola nilai", "Penghapusan negara", "Ekonomi barter", "Isolasi budaya"], 0]
+        ]
+      },
+      {
+        id: 5,
+        title: "Teori Modernisasi Baru",
+        summary: "Latar belakang, asumsi dasar, tokoh, karakteristik, peran globalisasi-teknologi-pendidikan, dan perbedaan dengan versi klasik.",
+        sections: [
+          ["1. Latar Belakang dan Perkembangan", "Muncul sebagai respons atas kritik terhadap modernisasi klasik, terutama keberhasilan industrialisasi Asia Timur yang memadukan tradisi dan negara kuat."],
+          ["2. Asumsi Dasar dan Karakteristik", "Mengakui pluralitas jalur modernisasi (multiple modernities), peran aktif negara, serta interaksi dinamis antara pasar dan institusi sosial."],
+          ["3. Peran Globalisasi, Teknologi, dan Pendidikan", "Jaringan digital, rantai pasok global, dan pendidikan vokasi/STEM mempercepat difusi pengetahuan, meski memunculkan kesenjangan akses (digital divide)."],
+          ["4. Perbedaan Modernisasi Klasik vs. Baru", "Versi klasik bersifat linear-Barat; versi baru bersifat multilinear, kontekstual, dan mengakui keberlanjutan identitas lokal."]
+        ],
+        example: "Penggunaan platform e-commerce oleh pelaku usaha daerah menunjukkan adopsi teknologi modern tanpa harus meninggalkan identitas kuliner atau kriya lokal.",
+        summaryBox: "Modernisasi baru memandang modernitas sebagai proses yang beragam dan dapat dinegosiasikan secara lokal.",
+        refs: [
+          "Eisenstadt, S. N. (2000). Multiple Modernities. Daedalus.",
+          "So, A. Y. (1990). Social Change and Development. Sage."
+        ],
+        quiz: [
+          ["Konsep 'multiple modernities' menunjukkan bahwa...", ["Hanya ada satu model masyarakat modern", "Modernitas dapat terwujud dalam beragam bentuk", "Tradisi selalu punah", "Teknologi menggantikan hukum"], 1],
+          ["Faktor pendorong modernisasi baru yang menonjol adalah...", ["Globalisasi, teknologi informasi, dan pendidikan", "Penutupan akses internet", "Larangan perdagangan", "Penghapusan sekolah"], 0],
+          ["Pengalaman Asia Timur mengajarkan pentingnya...", ["Peran strategis negara dan institusi", "Penolakan ekspor", "Stagnasi upah", "Pengabaian riset"], 0],
+          ["Risiko sosial modernisasi digital adalah...", ["Kesenjangan akses dan literasi (digital divide)", "Hilangnya kebutuhan komunikasi", "Turunnya populasi global", "Berakhirnya urbanisasi"], 0],
+          ["Perbedaan utama dengan modernisasi klasik terletak pada...", ["Fleksibilitas jalur dan konteks lokal", "Kewajiban meniru satu negara", "Penolakan pasar", "Tidak adanya teori"], 0]
+        ]
+      },
+      {
+        id: 6,
+        title: "Teori Ketergantungan Klasik",
+        summary: "Latar belakang, asumsi dasar, Andre Gunder Frank, Theotonio Dos Santos, pusat-pinggiran, ketimpangan, dan kritik.",
+        sections: [
+          ["1. Latar Belakang dan Asumsi Dasar", "Berkembang di Amerika Latin pada 1960-an untuk menjelaskan mengapa integrasi ke pasar global justru memelihara keterbelakangan di negara pinggiran."],
+          ["2. Tokoh dan Pemikiran Utama", "Andre Gunder Frank mengemukakan 'development of underdevelopment' dan rantai metropol-satelit; Theotonio Dos Santos merumuskan ketergantungan kolonial, finansial-industrial, dan teknologi-industrial."],
+          ["3. Konsep Negara Pusat dan Negara Pinggiran", "Pusat (core/metropol) menguasai modal, teknologi, dan nilai tambah; pinggiran (periphery/satelit) memasok komoditas primer."],
+          ["4. Kritik terhadap Teori Ketergantungan Klasik", "Cenderung deterministik secara struktural, kurang memberi ruang pada agensi domestik, reformasi kebijakan, dan dinamika kelas lokal."]
+        ],
+        example: "Ketergantungan pada ekspor bahan mentah tanpa pengolahan domestik membuat pendapatan negara rentan terhadap fluktuasi harga komoditas global.",
+        summaryBox: "Ketergantungan klasik menegaskan bahwa keterbelakangan bukan sekadar tahap awal, melainkan produk relasi historis yang tidak setara.",
+        refs: [
+          "Frank, A. G. (1967). Capitalism and Underdevelopment in Latin America.",
+          "Dos Santos, T. (1970). The Structure of Dependence. American Economic Review."
+        ],
+        quiz: [
+          ["Gagasan 'development of underdevelopment' dikemukakan oleh...", ["Andre Gunder Frank", "Talcott Parsons", "Max Weber", "Adam Smith"], 0],
+          ["Dalam relasi pusat–pinggiran, negara pinggiran umumnya...", ["Mengekspor komoditas primer bernilai tambah rendah", "Menguasai seluruh paten global", "Menetapkan mata uang cadangan dunia", "Bebas dari fluktuasi harga"], 0],
+          ["Theotonio Dos Santos mengidentifikasi bentuk ketergantungan...", ["Kolonial, finansial-industrial, dan teknologi-industrial", "Agraris, maritim, dan spasial", "Moneter, fiskal, dan budaya", "Lokal, regional, dan domestik"], 0],
+          ["Kritik utama terhadap teori ini adalah...", ["Terlalu deterministik dan kurang melihat agensi lokal", "Mengabaikan sejarah kolonial", "Menolak konsep kapitalisme", "Terlalu optimistis"], 0],
+          ["Konteks historis kemunculan teori ini adalah...", ["Amerika Latin pasca-Perang Dunia II", "Eropa Abad Pertengahan", "Jepang era Meiji", "Amerika Serikat 1776"], 0]
+        ]
+      },
+      {
+        id: 7,
+        title: "Teori Ketergantungan Baru",
+        summary: "Perkembangan, asumsi dasar, tokoh, perbedaan dengan versi klasik, bentuk ketergantungan, dan relasi negara berkembang–maju.",
+        sections: [
+          ["1. Latar Belakang dan Perkembangan", "Menyesuaikan analisis ketergantungan dengan realitas kontemporer seperti finansialisasi, rantai nilai global, dan ekonomi digital."],
+          ["2. Perbedaan dengan Ketergantungan Klasik", "Lebih nuansa dan tidak menganggap industrialisasi di negara berkembang mustahil total, namun menyoroti posisi tawar yang timpang di dalam rantai produksi."],
+          ["3. Bentuk Ketergantungan", "Mencakup ketergantungan ekonomi (utang, perdagangan), politik (kondisionalitas kebijakan), teknologi (lisensi, platform, AI), dan investasi (TNC/MNC)."]
+        ],
+        example: "Perusahaan rintisan dan manufaktur lokal yang sangat bergantung pada infrastruktur cloud, algoritma, atau modal ventura asing menghadapi kerentanan regulasi lintas batas.",
+        summaryBox: "Ketergantungan baru beroperasi melalui kepemilikan aset takberwujud, teknologi, dan arsitektur keuangan global.",
+        refs: [
+          "Cardoso, F. H., & Faletto, E. (1979). Dependency and Development in Latin America.",
+          "Evans, P. (1979). Dependent Development. Princeton University Press."
+        ],
+        quiz: [
+          ["Bentuk ketergantungan teknologi pada era modern tampak pada...", ["Ketergantungan lisensi, paten, dan platform asing", "Penggunaan cangkul tradisional", "Penghapusan internet", "Swasembada penuh"], 0],
+          ["Perbedaan ketergantungan baru dibanding versi klasik adalah...", ["Lebih menyoroti rantai nilai global dan finansialisasi", "Menolak keberadaan perusahaan multinasional", "Hanya membahas kolonialisme fisik", "Menghapus peran negara"], 0],
+          ["Investasi asing langsung (FDI) dapat memunculkan isu...", ["Transfer teknologi terbatas dan repatriasi laba", "Kenaikan upah otomatis 500%", "Hilangnya pajak", "Penghapusan regulasi"], 0],
+          ["Dimensi politik ketergantungan sering terkait dengan...", ["Syarat kebijakan lembaga pendanaan internasional", "Pemilihan kepala desa", "Sistem kalender", "Bahasa daerah"], 0],
+          ["Tokoh yang mengkaji 'dependent development' adalah...", ["Peter Evans", "Émile Durkheim", "Auguste Comte", "Georg Simmel"], 0]
+        ]
+      },
+      {
+        id: 8,
+        title: "Teori Sistem Dunia",
+        summary: "Immanuel Wallerstein, core–semi-periphery–periphery, pembagian kerja internasional, kapitalisme global, dan dinamika dunia.",
+        sections: [
+          ["1. Latar Belakang dan Asumsi Dasar", "Dikembangkan Immanuel Wallerstein bahwa unit analisis utama perubahan sosial adalah sistem-dunia ekonomi kapitalis yang terintegrasi lintas batas negara."],
+          ["2. Struktur Tiga Lapisan Sistem Dunia", "Core (pusat: teknologi tinggi, upah tinggi), Semi-periphery (semi-pinggiran: perantara manufaktur-jasa, penyangga stabilitas), dan Periphery (pinggiran: tenaga kerja murah, bahan baku)."],
+          ["3. Pembagian Kerja Internasional dan Kapitalisme Global", "Akumulasi kapital berlangsung melalui pertukaran tidak setara dan mobilitas lapisan antarwaktu (naik atau turun kelas dalam sistem dunia)."]
+        ],
+        example: "Rantai pasok semikonduktor, baterai kendaraan listrik, dan fesyen cepat memperlihatkan pembagian kerja berlapis dari riset inti hingga perakitan berbiaya rendah.",
+        summaryBox: "Teori Sistem Dunia membingkai ketimpangan antarnegara sebagai arsitektur historis kapitalisme global yang dapat bergeser.",
+        refs: [
+          "Wallerstein, I. (1974). The Modern World-System. Academic Press.",
+          "Chase-Dunn, C. (1998). Global Formation. Rowman & Littlefield."
+        ],
+        quiz: [
+          ["Unit analisis utama menurut Immanuel Wallerstein adalah...", ["Sistem-dunia ekonomi kapitalis", "Keluarga batih", "Kelompok bermain", "Kota praja kuno"], 0],
+          ["Fungsi struktural lapisan semi-periphery adalah...", ["Menjembatani dan meredam polarisasi core–periphery", "Menghapus perdagangan global", "Mengatur cuaca", "Menggantikan PBB"], 0],
+          ["Lapisan 'core' umumnya dicirikan oleh...", ["Produksi bernilai tambah tinggi dan upah relatif tinggi", "Ekspor bahan mentah saja", "Ketidakstabilan mata uang kronis", "Ketiadaan riset"], 0],
+          ["Mobilitas dalam sistem dunia berarti...", ["Negara dapat naik atau turun posisi seiring waktu", "Posisi negara beku selamanya", "Hanya ada dua negara", "Tidak ada kompetisi"], 0],
+          ["Perbedaan skala analisis sistem dunia dibanding modernisasi klasik adalah...", ["Memakai jaringan global lintas negara sebagai kesatuan", "Hanya meneliti satu desa", "Menghindari sejarah", "Mengabaikan perdagangan"], 0]
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "sospem_completed_modules_v1";
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let currentModuleId = null;
+
+    function updateProgress() {
+      const count = completed.size;
+      document.getElementById("progressText").textContent = `${count} / ${MODULES.length} Materi`;
+      document.getElementById("progressBar").style.width = `${(count / MODULES.length) * 100}%`;
+    }
+
+    function renderCards() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("cardsGrid");
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) ||
+        m.summary.toLowerCase().includes(q) ||
+        m.sections.some(s => (s[0] + s[1]).toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map(m => `
+        <div class="card">
+          <span class="badge">Materi ${m.id} ${completed.has(m.id) ? "&bull; Selesai" : ""}</span>
+          <h3>${m.title}</h3>
+          <p>${m.summary}</p>
+          <button class="open-btn" onclick="openModule(${m.id})">Buka Materi</button>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">Tidak ada materi yang cocok dengan kata kunci "${q}".</p>`;
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (id) document.getElementById(id).classList.add("active");
+    }
+
+    function showHome() {
+      currentModuleId = null;
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("moduleView").classList.remove("active");
+      document.getElementById("closingView").classList.remove("active");
+      setActiveNav("btn-home");
+      renderCards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showClosing() {
+      currentModuleId = null;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("moduleView").classList.remove("active");
+      document.getElementById("closingView").classList.add("active");
+      setActiveNav("btn-closing");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToMaterials() {
+      showHome();
+      setTimeout(() => document.getElementById("daftarMateri").scrollIntoView({ behavior: "smooth" }), 80);
+    }
+
+    function openModule(id) {
+      const m = MODULES.find(x => x.id === id);
+      if (!m) return;
+      currentModuleId = id;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("closingView").classList.remove("active");
+      setActiveNav(null);
+
+      const tableHtml = m.table ? `
+        <div class="sub-block">
+          <h3>Tabel Perbandingan</h3>
+          <table>
+            <thead><tr>${m.table[0].map(h => `<th>${h}</th>`).join("")}</tr></thead>
+            <tbody>${m.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>` : "";
+
+      const quizHtml = m.quiz.map((q, qi) => `
+        <div class="q-item">
+          <p><strong>${qi + 1}. ${q[0]}</strong></p>
+          ${q[1].map((opt, oi) => `
+            <label><input type="radio" name="q_${m.id}_${qi}" value="${oi}" /> ${opt}</label>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const view = document.getElementById("moduleView");
+      view.innerHTML = `
+        <div class="module-header">
+          <span class="badge">Materi ${m.id} dari ${MODULES.length}</span>
+          <h2 style="font-size:28px; color:var(--navy); margin-bottom:8px;">${m.title}</h2>
+          <p style="color:var(--muted);">${m.summary}</p>
+        </div>
+
+        ${m.sections.map(s => `
+          <div class="sub-block">
+            <h3>${s[0]}</h3>
+            <p>${s[1]}</p>
+          </div>
+        `).join("")}
+
+        ${tableHtml}
+
+        <div class="box-example">
+          <strong>Contoh Nyata (Konteks Indonesia):</strong> ${m.example}
+        </div>
+
+        <div class="box-summary">
+          <strong>Rangkuman Materi:</strong> ${m.summaryBox}
+          <div style="margin-top:10px; font-size:14px;">
+            <strong>Referensi:</strong>
+            <ul style="margin-left:18px; margin-top:4px;">
+              ${m.refs.map(r => `<li>${r}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 style="color:var(--navy); margin-bottom:14px;">Kuis Interaktif Materi ${m.id}</h3>
+          ${quizHtml}
+          <button class="btn-primary" onclick="gradeQuiz(${m.id})">Kirim Jawaban &amp; Lihat Skor</button>
+          <div id="quizResult_${m.id}" style="margin-top:14px; font-weight:700;"></div>
+        </div>
+
+        <div class="pager">
+          <button class="btn-secondary" style="color:var(--navy); border-color:var(--navy);" onclick="${id > 1 ? `openModule(${id - 1})` : `showHome()`}">
+            &larr; ${id > 1 ? "Materi Sebelumnya" : "Kembali ke Beranda"}
+          </button>
+          <button class="btn-primary" onclick="${id < MODULES.length ? `openModule(${id + 1})` : `showClosing()`}">
+            ${id < MODULES.length ? "Materi Selanjutnya &rarr;" : "Ke Halaman Penutup &rarr;"}
+          </button>
+        </div>
+      `;
+      view.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function gradeQuiz(id) {
+      const m = MODULES.find(x => x.id === id);
+      let correct = 0;
+      m.quiz.forEach((q, qi) => {
+        const chosen = document.querySelector(`input[name="q_${id}_${qi}"]:checked`);
+        if (chosen && Number(chosen.value) === q[2]) correct++;
+      });
+      const score = Math.round((correct / m.quiz.length) * 100);
+      const res = document.getElementById(`quizResult_${id}`);
+      res.style.color = score >= 60 ? "var(--green)" : "#b91c1c";
+      res.textContent = `Skor Anda: ${score} (${correct} dari ${m.quiz.length} jawaban benar).`;
+      if (score >= 60) {
+        completed.add(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+        updateProgress();
+      }
+    }
+
+    renderCards();
+    updateProgress();
+  </script>
+</body>
+</html>
